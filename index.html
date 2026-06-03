@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kleentek — Four Chamber Aqueous Ultrasonic Cleaning System | Operating &amp; Service Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Spline+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a1622;
+  --blue:#0b4f9e;        /* Kleentek industrial blue */
+  --blue-deep:#073567;
+  --blue-bright:#1877d2;
+  --steel:#5b6b7c;
+  --line:#d9e0e8;
+  --line-soft:#eaeef3;
+  --paper:#f4f6f9;
+  --white:#ffffff;
+  --amber:#e8881a;
+  --green:#1f8b4c;
+  --red:#c0392b;
+  --shadow:0 1px 2px rgba(10,22,34,.04),0 8px 28px rgba(10,22,34,.08);
+  --shadow-lg:0 24px 60px rgba(7,53,103,.18);
+  --maxw:880px;
+  --nav:300px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'Spline Sans',system-ui,sans-serif;
+  font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--blue);text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ---------- Layout ---------- */
+.shell{display:grid;grid-template-columns:var(--nav) 1fr;min-height:100vh}
+
+/* ---------- Sidebar nav ---------- */
+.nav{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:linear-gradient(180deg,var(--blue-deep),#052a52);
+  color:#cfe0f2;padding:0;border-right:1px solid rgba(255,255,255,.06);
+}
+.nav .brand{
+  padding:26px 26px 22px;border-bottom:1px solid rgba(255,255,255,.09);
+  position:sticky;top:0;background:linear-gradient(180deg,#073567,#073567);z-index:2;
+}
+.brand .mark{
+  font-family:'Archivo',sans-serif;font-weight:900;letter-spacing:.14em;
+  font-size:23px;color:#fff;line-height:1;display:flex;align-items:center;gap:10px;
+}
+.brand .mark .dot{width:11px;height:11px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(232,136,26,.18)}
+.brand .tag{margin-top:9px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#7fa8d6;font-weight:600}
+.nav ol{list-style:none;margin:0;padding:16px 0 60px;counter-reset:sec}
+.nav .group{padding:18px 26px 6px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#5e89bd;font-weight:700}
+.nav li a{
+  display:block;padding:8px 26px 8px 26px;color:#bcd2ec;font-size:14px;
+  border-left:3px solid transparent;transition:.18s;
+}
+.nav li a:hover{background:rgba(255,255,255,.05);color:#fff}
+.nav li a.active{background:rgba(24,119,210,.22);border-left-color:var(--amber);color:#fff;font-weight:600}
+
+/* ---------- Main ---------- */
+.main{min-width:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#062f5b 0%,#0b4f9e 60%,#1877d2 120%);
+}
+.hero::after{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(900px 400px at 85% -10%,rgba(255,255,255,.16),transparent 60%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px);
+  pointer-events:none}
+.hero .wrap{padding:64px 40px 0;position:relative;z-index:1}
+.hero .eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#9ec4ee;font-weight:600;margin-bottom:18px}
+.hero h1{
+  font-family:'Archivo',sans-serif;font-weight:800;line-height:1.04;
+  font-size:clamp(30px,4.4vw,50px);margin:0 0 18px;letter-spacing:-.01em;
+}
+.hero h1 span{color:#ffd9a8}
+.hero .lede{font-size:18px;max-width:620px;color:#e4eefb;line-height:1.65}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0}
+.hero .chip{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  padding:7px 14px;border-radius:100px;font-size:12.5px;font-weight:500;letter-spacing:.02em;backdrop-filter:blur(4px);
+}
+.hero-figure{margin:42px 0 0;position:relative;z-index:1}
+.hero-figure img{
+  width:100%;border-radius:14px 14px 0 0;
+  box-shadow:0 -2px 0 rgba(255,255,255,.25),var(--shadow-lg);
+  border:1px solid rgba(255,255,255,.2);border-bottom:none;
+}
+
+/* ---------- Sections ---------- */
+section{padding:54px 0 8px;scroll-margin-top:20px}
+.kicker{
+  display:inline-flex;align-items:center;gap:9px;font-family:'Spline Sans Mono',monospace;
+  font-size:12px;letter-spacing:.12em;color:var(--blue);font-weight:500;
+  text-transform:uppercase;margin-bottom:12px;
+}
+.kicker .num{
+  background:var(--blue);color:#fff;width:26px;height:26px;border-radius:7px;
+  display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:12.5px;
+}
+h2{font-family:'Archivo',sans-serif;font-weight:800;font-size:clamp(24px,3vw,33px);
+  line-height:1.12;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:20px;margin:34px 0 10px;color:var(--blue-deep)}
+h4{font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--steel);margin:26px 0 8px}
+p{margin:0 0 16px}
+.section-rule{height:1px;background:var(--line);margin:8px 0 0}
+ul,ol.list{margin:0 0 16px;padding-left:22px}
+li{margin:5px 0}
+strong{font-weight:600;color:var(--blue-deep)}
+
+/* ---------- Callouts ---------- */
+.note{
+  border-radius:12px;padding:16px 18px 16px 50px;margin:22px 0;position:relative;
+  font-size:15px;line-height:1.6;border:1px solid var(--line);background:var(--white);box-shadow:var(--shadow);
+}
+.note::before{position:absolute;left:16px;top:15px;font-size:18px;font-weight:700}
+.note.warn{background:#fdf3e7;border-color:#f3d7ad}
+.note.warn::before{content:"⚠";color:var(--amber)}
+.note.danger{background:#fbecea;border-color:#f0c7c1}
+.note.danger::before{content:"⚡";color:var(--red)}
+.note.info{background:#eef5fd;border-color:#cfe1f6}
+.note.info::before{content:"ℹ";color:var(--blue-bright);font-style:normal}
+.note .t{font-weight:700;color:var(--blue-deep);display:block;margin-bottom:2px;letter-spacing:.02em}
+.note.warn .t{color:#a9650f}.note.danger .t{color:#a02a1c}
+
+/* ---------- Figures ---------- */
+figure{margin:26px 0;background:var(--white);border:1px solid var(--line);
+  border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+figure img{width:100%}
+figure.screen img{background:#10151c}
+figcaption{font-size:13px;color:var(--steel);padding:11px 16px;border-top:1px solid var(--line-soft);
+  background:var(--paper);display:flex;gap:8px;align-items:baseline}
+figcaption b{color:var(--blue);font-family:'Spline Sans Mono',monospace;font-size:11.5px;
+  letter-spacing:.04em;text-transform:uppercase;flex:none}
+
+/* ---------- Stage cards ---------- */
+.stages{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0}
+.stage{background:var(--white);border:1px solid var(--line);border-radius:13px;
+  padding:18px 18px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stage::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--blue)}
+.stage:nth-child(1)::before{background:var(--blue-bright)}
+.stage:nth-child(2)::before{background:var(--blue)}
+.stage:nth-child(3)::before{background:#2b9be0}
+.stage:nth-child(4)::before{background:var(--amber)}
+.stage .s-num{font-family:'Archivo';font-weight:900;font-size:13px;color:var(--steel);letter-spacing:.1em}
+.stage .s-name{font-family:'Archivo';font-weight:700;font-size:16.5px;color:var(--blue-deep);margin:3px 0 6px}
+.stage p{font-size:13.5px;margin:0;color:#3f4f5e;line-height:1.55}
+
+/* ---------- Spec tables ---------- */
+.spectable{width:100%;border-collapse:collapse;margin:14px 0 26px;font-size:14.5px;
+  background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.spectable caption{caption-side:top;text-align:left;font-family:'Archivo';font-weight:700;
+  font-size:15px;color:var(--blue-deep);padding:0 0 8px}
+.spectable th,.spectable td{padding:10px 16px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.spectable th{background:var(--blue-deep);color:#dce9f7;font-weight:600;font-size:12px;
+  letter-spacing:.08em;text-transform:uppercase}
+.spectable td:first-child{font-weight:600;color:var(--blue-deep);width:40%;font-size:14px}
+.spectable tr:last-child td{border-bottom:none}
+.spectable tbody tr:nth-child(even){background:#fafbfd}
+.spectable.sub th{background:var(--steel)}
+
+/* alarms table */
+.alarms{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0 26px;
+  background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.alarms th{background:var(--ink);color:#cfe0f2;text-align:left;padding:11px 16px;
+  font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.alarms td{padding:11px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+.alarms td:first-child{font-weight:600;color:var(--blue-deep);width:34%}
+.alarms tr:last-child td{border-bottom:none}
+.alarms tbody tr:hover{background:#f3f7fc}
+
+/* lamp legend */
+.lamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+.lamp{display:flex;gap:12px;align-items:flex-start;background:var(--white);border:1px solid var(--line);
+  border-radius:11px;padding:13px 15px;box-shadow:var(--shadow)}
+.lamp .led{width:16px;height:16px;border-radius:50%;flex:none;margin-top:3px;box-shadow:inset 0 0 4px rgba(0,0,0,.3)}
+.lamp .led.r{background:var(--red)}.lamp .led.o{background:var(--amber)}.lamp .led.g{background:var(--green)}
+.lamp .led.og{background:linear-gradient(135deg,var(--amber) 50%,var(--green) 50%)}
+.lamp .led.blink{animation:blink 1s steps(2,start) infinite}
+@keyframes blink{50%{opacity:.25}}
+.lamp .lt{font-size:13.5px;line-height:1.45}.lamp .lt b{display:block;font-size:13px}
+
+/* steps */
+.flow{counter-reset:step;margin:18px 0;padding:0;list-style:none}
+.flow li{position:relative;padding:0 0 18px 44px;margin:0}
+.flow li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:-2px;
+  width:30px;height:30px;background:var(--blue);color:#fff;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Archivo';font-size:14px}
+.flow li::after{content:"";position:absolute;left:14px;top:30px;bottom:2px;width:2px;background:var(--line)}
+.flow li:last-child::after{display:none}
+.flow li b{color:var(--blue-deep)}
+
+/* contents grid */
+.toc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0 0}
+.toc-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  box-shadow:var(--shadow);transition:.18s;display:block}
+.toc-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:#bcd4ee}
+.toc-card .tc-n{font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--amber);font-weight:500}
+.toc-card .tc-t{font-family:'Archivo';font-weight:700;color:var(--blue-deep);font-size:16px;margin:3px 0 3px}
+.toc-card .tc-d{font-size:13px;color:var(--steel);line-height:1.45}
+
+/* appendix cards */
+.appx-grid{display:grid;gap:11px;margin:22px 0}
+.appx-card{display:flex;align-items:center;gap:16px;background:var(--white);border:1px solid var(--line);
+  border-radius:12px;padding:15px 18px;box-shadow:var(--shadow);transition:.18s}
+.appx-card:hover{transform:translateX(3px);box-shadow:var(--shadow-lg);border-color:#bcd4ee}
+.appx-card .ax{flex:none;width:42px;height:42px;border-radius:10px;background:var(--blue-deep);color:#fff;
+  font-family:'Archivo';font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+.appx-card .axt{font-family:'Archivo';font-weight:700;color:var(--blue-deep);font-size:15.5px;line-height:1.25}
+.appx-card .axd{font-size:13px;color:var(--steel);line-height:1.4;margin-top:2px}
+.appx-card .axp{flex:none;margin-left:auto;font-family:'Spline Sans Mono',monospace;font-size:11px;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--amber);font-weight:500;white-space:nowrap}
+.appx-card > div{flex:1;min-width:0}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0}
+.gallery.vids{grid-template-columns:repeat(2,1fr)}
+.g-item{margin:0;background:var(--white);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:.2s}
+.g-item:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#bcd4ee}
+.g-item.g-video{cursor:default}
+.g-item.g-video:hover{transform:none}
+.g-item.g-wide{grid-column:1 / -1}
+.g-item img,.g-item video{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;background:#10151c}
+.g-item.g-wide img{aspect-ratio:21/9}
+.g-item video{aspect-ratio:auto;max-height:460px}
+.g-item figcaption{font-size:13px;color:var(--steel);padding:11px 16px;border-top:1px solid var(--line-soft);
+  background:var(--paper);line-height:1.45}
+.g-item figcaption b{color:var(--blue);font-family:'Spline Sans Mono',monospace;font-size:11.5px;
+  letter-spacing:.04em;text-transform:uppercase;margin-right:7px}
+
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(6,20,38,.92);display:none;z-index:200;
+  align-items:center;justify-content:center;padding:30px;cursor:zoom-out;backdrop-filter:blur(3px)}
+#lb.open{display:flex}
+#lb figure{margin:0;max-width:1100px;max-height:92vh;display:flex;flex-direction:column}
+#lb img{max-width:100%;max-height:84vh;object-fit:contain;border-radius:10px;
+  box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#lb figcaption{color:#cfe0f2;font-size:14px;text-align:center;padding:14px 10px 0;line-height:1.5}
+#lb .x{position:absolute;top:22px;right:26px;color:#fff;font-size:30px;font-weight:300;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);width:46px;height:46px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1}
+
+/* footer */
+footer{margin-top:60px;background:var(--ink);color:#9fb4c9;padding:40px 0 46px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:flex-start}
+footer .mark{font-family:'Archivo';font-weight:900;letter-spacing:.14em;color:#fff;font-size:20px}
+footer .addr{font-size:13.5px;line-height:1.65;max-width:330px}
+footer .addr b{color:#cfe0f2}
+footer .small{font-size:12px;color:#62788e;margin-top:22px;letter-spacing:.02em}
+footer a{color:#7fb0e6}
+
+.inline-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:1040px){
+  :root{--nav:0px}
+  .shell{grid-template-columns:1fr}
+  .nav{display:none}
+}
+@media(max-width:680px){
+  .wrap{padding:0 22px}.hero .wrap{padding:46px 22px 0}
+  .stages,.toc-grid,.inline-2{grid-template-columns:1fr}
+  .gallery,.gallery.vids{grid-template-columns:1fr}
+  .g-item.g-wide img{aspect-ratio:16/10}
+  .spectable td:first-child{width:auto}
+}
+
+/* topbar for mobile */
+.topbar{display:none;position:sticky;top:0;z-index:30;background:var(--blue-deep);color:#fff;
+  padding:13px 22px;align-items:center;justify-content:space-between}
+.topbar .mark{font-family:'Archivo';font-weight:900;letter-spacing:.12em;font-size:17px}
+.topbar button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;
+  border-radius:8px;padding:7px 12px;font-size:13px;font-weight:600}
+@media(max-width:1040px){.topbar{display:flex}}
+#mnav{display:none;background:#052a52;padding:8px 0}
+#mnav a{display:block;color:#bcd2ec;padding:9px 22px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.05)}
+#mnav.open{display:block}
+</style>
+</head>
+<body>
+
+<div id="lb" onclick="closeLb()"><span class="x">&times;</span><figure><img id="lbimg" src="" alt=""></figure></div>
+
+<div class="topbar">
+  <span class="mark">KLEENTEK</span>
+  <button onclick="document.getElementById('mnav').classList.toggle('open')">Contents ▾</button>
+</div>
+<nav id="mnav">
+  <a href="#intro">1 · Introduction</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#specs">2 · Specifications</a>
+  <a href="#handling">3 · Material Handling</a>
+  <a href="#prep">4 · Preparation for Use</a>
+  <a href="#operation">5 · System Operation</a>
+  <a href="#software">6 · Software &amp; Modes</a>
+  <a href="#process">7 · Process Overview</a>
+  <a href="#tower">8 · Tower Lamp Status</a>
+  <a href="#alarms">9 · Alarms &amp; Faults</a>
+  <a href="#service">10 · Maintenance &amp; Warranty</a>
+  <a href="#appendix">Appendix · OEM Datasheets</a>
+</nav>
+
+<div class="shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="nav">
+    <div class="brand">
+      <div class="mark"><span class="dot"></span>KLEENTEK</div>
+      <div class="tag">Australia · Industrial Cleaning Systems</div>
+    </div>
+    <div class="group">Operating &amp; Service Manual</div>
+    <ol>
+      <li><a href="#intro">1 · Introduction</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#specs">2 · Equipment Specifications</a></li>
+      <li><a href="#handling">3 · Material Handling</a></li>
+      <li><a href="#prep">4 · Preparation for Use</a></li>
+      <li><a href="#operation">5 · System Operation (MMI)</a></li>
+      <li><a href="#software">6 · Software &amp; Operating Modes</a></li>
+      <li><a href="#process">7 · Auto-Cycle Process Overview</a></li>
+      <li><a href="#tower">8 · Tower Lamp Status</a></li>
+      <li><a href="#alarms">9 · Alarms &amp; Fault Finding</a></li>
+      <li><a href="#service">10 · Maintenance, Service &amp; Warranty</a></li>
+    </ol>
+    <div class="group">Reference</div>
+    <ol>
+      <li><a href="#appendix">Appendix · OEM Datasheets</a></li>
+    </ol>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Operating Instructions &amp; Service Manual</div>
+        <h1>Four-Chamber Aqueous<br><span>Ultrasonic Cleaning System</span></h1>
+        <p class="lede">A fully aqueous, four-stage automated ultrasonic cleaning line — pre-clean, clean, rinse and dry — supplied and supported by Kleentek Australia.</p>
+        <div class="meta">
+          <span class="chip">4 process stages</span>
+          <span class="chip">Siemens S7-1500 PLC</span>
+          <span class="chip">TP700 Comfort touch panel</span>
+          <span class="chip">25 kHz ultrasonics</span>
+          <span class="chip">Automated transporter</span>
+        </div>
+        <figure class="hero-figure" style="border:none;box-shadow:none;background:none;margin-bottom:0">
+          <img src="assets/machine-hero.jpg" alt="Kleentek four-chamber ultrasonic cleaning system installed on site">
+        </figure>
+      </div>
+    </header>
+
+    <div class="wrap">
+
+      <!-- Quick contents -->
+      <section id="top" style="padding-top:40px">
+        <div class="kicker"><span class="num">★</span> How to use this manual</div>
+        <h2>Read this before operating the machine</h2>
+        <p>This manual covers the installation, operation, control software and servicing of your Kleentek four-chamber aqueous ultrasonic cleaning system. Operators should be familiar with Sections&nbsp;4–8 before running a cycle; maintenance staff should also read Sections&nbsp;9 and&nbsp;10. Keep the manual with the machine.</p>
+        <div class="toc-grid">
+          <a class="toc-card" href="#prep"><span class="tc-n">SECTION 4</span><div class="tc-t">Getting Ready</div><div class="tc-d">Liquid levels, air supply and electrical connection before first use.</div></a>
+          <a class="toc-card" href="#operation"><span class="tc-n">SECTION 5</span><div class="tc-t">Running the Machine</div><div class="tc-d">The touch-panel screens and how to navigate them.</div></a>
+          <a class="toc-card" href="#process"><span class="tc-n">SECTION 7</span><div class="tc-t">The Cleaning Cycle</div><div class="tc-d">Exactly what happens in each tank during an automatic cycle.</div></a>
+          <a class="toc-card" href="#alarms"><span class="tc-n">SECTION 9</span><div class="tc-t">If Something Goes Wrong</div><div class="tc-d">Full alarm list with causes and how to clear each fault.</div></a>
+        </div>
+      </section>
+
+      <!-- 1. INTRODUCTION -->
+      <section id="intro">
+        <div class="kicker"><span class="num">1</span> Introduction</div>
+        <h2>An introduction to the system</h2>
+        <p>This ultrasonic cleaning machine was purpose-built for Kleentek Australia to clean a wide range of components. The system is fully aqueous (water-based) and combines four process stages with a loading and unloading station.</p>
+        <p>Of the four stages, the first three perform cleaning and rinsing using aqueous solution, while the final stage dries the component in the same tank using hot air followed by vacuum drying.</p>
+        <div class="stages">
+          <div class="stage"><div class="s-num">STAGE 1</div><div class="s-name">Ultrasonic Pre-Clean</div><p>Bulk soils removed under ultrasonics, fed from collection tank 1.</p></div>
+          <div class="stage"><div class="s-num">STAGE 2</div><div class="s-name">Ultrasonic Clean</div><p>Final ultrasonic cleaning, fed from collection tank 2.</p></div>
+          <div class="stage"><div class="s-num">STAGE 3</div><div class="s-name">Rinse</div><p>DM-water rinse with air agitation, fed from collection tank 3.</p></div>
+          <div class="stage"><div class="s-num">STAGE 4</div><div class="s-name">Hot-Air &amp; Vacuum Dry</div><p>Hot-air drying followed by vacuum drying in the same tank.</p></div>
+        </div>
+        <h3>The canopy</h3>
+        <p>The machine is enclosed in a dust-proof canopy that keeps airborne dirt out of the working area. A canopy exhaust fan removes the fumes generated by the hot process water.</p>
+      </section>
+      <div class="section-rule"></div>
+
+      <!-- GALLERY -->
+      <section id="gallery">
+        <div class="kicker"><span class="num">▣</span> Gallery</div>
+        <h2>The system in operation</h2>
+        <p>Photos and short clips of the installed four-chamber line — the process tanks under ultrasonics, the full enclosed machine, the transporter in motion, and a typical loading basket.</p>
+
+        <div class="gallery">
+          <figure class="g-item g-wide" onclick="lightbox('assets/gallery-tanks.jpg')">
+            <img src="assets/gallery-tanks.jpg" alt="Interior view of the stainless-steel process tanks with ultrasonic cleaning foam">
+          </figure>
+          <figure class="g-item" onclick="lightbox('assets/gallery-line.jpg')">
+            <img src="assets/gallery-line.jpg" alt="Full view of the enclosed ultrasonic cleaning line">
+          </figure>
+          <figure class="g-item" onclick="lightbox('assets/gallery-basket.jpg')">
+            <img src="assets/gallery-basket.jpg" alt="Stainless-steel component basket at the loading station">
+          </figure>
+        </div>
+
+        <h4 style="margin-top:30px">Video</h4>
+        <div class="gallery vids">
+          <figure class="g-item g-video">
+            <video controls preload="none" poster="assets/gallery-clip-short.jpg" playsinline>
+              <source src="assets/gallery-clip-short.mp4" type="video/mp4">
+              Your browser doesn't support embedded video.
+            </video>
+          </figure>
+          <figure class="g-item g-video">
+            <video controls preload="none" poster="assets/gallery-clip-walkthrough.jpg" playsinline>
+              <source src="assets/gallery-clip-walkthrough.mp4" type="video/mp4">
+              Your browser doesn't support embedded video.
+            </video>
+          </figure>
+        </div>
+      </section>
+      <div class="section-rule"></div>
+
+      <!-- 2. SPECIFICATIONS -->
+      <section id="specs">
+        <div class="kicker"><span class="num">2</span> Equipment Specifications</div>
+        <h2>Physical &amp; mechanical specifications</h2>
+        <p>The system uses three identical process/collection tank sets for the wet stages, plus a dedicated drying tank. All process and collection tanks are SS&nbsp;304 with 9&nbsp;mm double-layer nitrile gasket insulation.</p>
+
+        <h3>Process tanks 1–3 (wet stages)</h3>
+        <p>Process tanks 1, 2 and 3 share the same construction. Tank 1 and Tank 2 carry ultrasonics; Tank 3 is the rinse stage.</p>
+        <table class="spectable">
+          <caption>Process Tank — common specification (PT1 / PT2 / PT3)</caption>
+          <tbody>
+            <tr><td>Construction</td><td>SS 304, 2&nbsp;mm thick</td></tr>
+            <tr><td>Overall size (L×B×H)</td><td>1150 × 700 × 700 mm</td></tr>
+            <tr><td>Liquid level</td><td>Up to 550&nbsp;mm from tank bottom</td></tr>
+            <tr><td>Effective capacity</td><td>≈ 440 litres</td></tr>
+            <tr><td>Operating temperature</td><td>60&nbsp;°C</td></tr>
+            <tr><td>Drain pump</td><td>1.2&nbsp;kW, 20&nbsp;m³/h, 12.2&nbsp;m head (Grundfos CM15-1)</td></tr>
+            <tr><td>Suction valve</td><td>Pneumatic butterfly valve, DN50 / PN16, EPDM</td></tr>
+            <tr><td>Non-return valve</td><td>1.5″, CF8M (AIRA)</td></tr>
+            <tr><td>Level switch</td><td>Endress+Hauser FTL31 (×2)</td></tr>
+            <tr><td>Pressure gauge / switch</td><td>0–4 bar with red/green zone · SMC pressure switch 0.02–0.3&nbsp;MPa</td></tr>
+            <tr><td>Insulation</td><td>9&nbsp;mm double-layer nitrile gasket</td></tr>
+          </tbody>
+        </table>
+        <table class="spectable sub">
+          <caption>Stage-specific details</caption>
+          <thead><tr><th>Tank</th><th>Ultrasonics</th><th>Solution</th></tr></thead>
+          <tbody>
+            <tr><td>PT1 — Pre-clean</td><td>6 × tube resonators, 25&nbsp;kHz, 669&nbsp;mm · 6 × Eco25XXR generators</td><td>DM water + alkaline solution</td></tr>
+            <tr><td>PT2 — Clean</td><td>6 × tube resonators, 25&nbsp;kHz, 669&nbsp;mm · 6 × Eco25XXR generators</td><td>DM water + alkaline solution</td></tr>
+            <tr><td>PT3 — Rinse</td><td>None (air agitation)</td><td>DM water</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Tank 4 — hot-air &amp; vacuum drying</h3>
+        <table class="spectable">
+          <caption>Drying Tank (PT4)</caption>
+          <tbody>
+            <tr><td>Construction</td><td>SS 304, 4&nbsp;mm thick · 1150 × 700 × 700 mm</td></tr>
+            <tr><td>Hot-air blower</td><td>3000 CFM</td></tr>
+            <tr><td>Heater</td><td>27&nbsp;kW coil type (9&nbsp;kW × 3), single hot zone</td></tr>
+            <tr><td>Air pre-filter</td><td>Mesh type</td></tr>
+            <tr><td>Ducting</td><td>250&nbsp;mm dia. double-layer silicone hose</td></tr>
+            <tr><td>Drying temperature</td><td>90–120&nbsp;°C (PLC-controlled, shown on the touch panel)</td></tr>
+            <tr><td>Vacuum pump</td><td>Leybold SOGEVAC SV120B</td></tr>
+            <tr><td>Lid actuation</td><td>Festo standard &amp; compact cylinders with 4× lid-pressing cylinders</td></tr>
+            <tr><td>Vacuum sensor</td><td>ADZ Nagano SML series, 1.0&nbsp;bar gauge, 4–20&nbsp;mA</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Collection (storage) tanks 1–3</h3>
+        <p>Each collection tank feeds its matching process tank. Tanks auto-fill from a solenoid valve when the level drops, so the operator does not refill them manually.</p>
+        <table class="spectable">
+          <caption>Collection Tank — common specification (CT1 / CT2 / CT3)</caption>
+          <tbody>
+            <tr><td>Construction</td><td>SS 304, 2&nbsp;mm thick, manually-openable SS 304 lid</td></tr>
+            <tr><td>Overall size</td><td>1200 × 750 × 735 mm</td></tr>
+            <tr><td>Effective capacity</td><td>≈ 600 litres (to 665&nbsp;mm overflow)</td></tr>
+            <tr><td>Heaters</td><td>3-phase cartridge type, 7&nbsp;kW × 3 (Jeka)</td></tr>
+            <tr><td>Temperature</td><td>60&nbsp;°C</td></tr>
+            <tr><td>Auto-fill valve</td><td>½″ normally-closed pneumatic solenoid (AIRA)</td></tr>
+            <tr><td>Oil separator</td><td>Abanaki Mighty Mini oil skimmer (24″ × 2″)</td></tr>
+            <tr><td>Fill-up pump</td><td>Grundfos CM15-1, 1.2&nbsp;kW</td></tr>
+            <tr><td>Filtration</td><td>20-micron pre-filter mesh + filter bag (housing: Micromech 4″×17″)</td></tr>
+          </tbody>
+        </table>
+        <table class="spectable sub">
+          <caption>Per-tank differences</caption>
+          <thead><tr><th>Collection tank</th><th>Dosing</th><th>Filter bag</th></tr></thead>
+          <tbody>
+            <tr><td>CT1</td><td>Electronic dosing pump (Prominent CC3 0703) + 25–30 L dosing tank</td><td>50 micron, 20″</td></tr>
+            <tr><td>CT2</td><td>Electronic dosing pump (Prominent CC3 0703) + 25–30 L dosing tank</td><td>25 micron, 20″</td></tr>
+            <tr><td>CT3</td><td>None</td><td>10 micron, 20″</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <div class="section-rule"></div>
+
+      <!-- 3. MATERIAL HANDLING -->
+      <section id="handling">
+        <div class="kicker"><span class="num">3</span> Automation &amp; Material Handling</div>
+        <h2>How baskets move through the machine</h2>
+        <p>An automatic lifting mechanism carries the jigs of components from the loading station, through all four stages, to the unloading station. This is a <strong>single-beam transporter</strong> running on a self-supporting vertical structure. Horizontal and vertical motion are driven by servo motors through rack-and-pinion arrangements, with horizontal speed set by the drive unit.</p>
+        <p>Baskets placed at the loading station are lifted by the suspended arms and carried to process tank&nbsp;1. The system then transfers each basket sequentially through to process tank&nbsp;4. After the final stage, the basket is delivered to the unloading station, where the operator removes the cleaned parts, loads fresh parts and pushes the basket back to the loading station to repeat the cycle.</p>
+
+        <div class="inline-2">
+          <table class="spectable" style="margin-bottom:0">
+            <caption>Vertical motion</caption>
+            <tbody>
+              <tr><td>Gear unit</td><td>Worm gearbox, servo flange, for 1500&nbsp;W servo (MGM/Varvel SRT 70)</td></tr>
+              <tr><td>Linear rail</td><td>PMI MSA-30S-2UU, 1340&nbsp;mm</td></tr>
+              <tr><td>Rack / pinion</td><td>Module 4 hardened rack &amp; pinion (Atlanta)</td></tr>
+            </tbody>
+          </table>
+          <table class="spectable" style="margin-bottom:0">
+            <caption>Horizontal motion</caption>
+            <tbody>
+              <tr><td>Gear unit</td><td>Worm gearbox, servo flange, for 820&nbsp;W servo (MGM/Varvel SRT 60)</td></tr>
+              <tr><td>Linear rail</td><td>PMI MSA-30A-1UU, total 5850&nbsp;mm</td></tr>
+              <tr><td>Rack / pinion</td><td>Module 2.5 hardened rack &amp; pinion (Atlanta)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>Position sensing</h4>
+        <p>Both axes use 18&nbsp;mm Orbital proximity sensors and Schneider limit switches. A Panasonic ultra-compact sensor detects baskets, and a through-beam Orbital sensor confirms unloading.</p>
+
+        <h3>Loading / unloading conveyor</h3>
+        <p>A Festo pusher cylinder (DNC-40-500) moves finished baskets from the unloading station onto the roller conveyor, which is driven by a brake-less geared motor (MGM/Varvel, 56:1, 0.75&nbsp;HP) through a sprocket-and-chain arrangement. A stopper cylinder holds the basket at the conveyor's middle position until the basket sensor confirms its arrival.</p>
+
+        <div class="note info"><span class="t">Pneumatics</span>The system runs on Festo pneumatic components — push-in fittings, flow-control and non-return valves, a VTUG valve manifold, and cylinders for the doors, pusher, drying lid and stopper. The complete pneumatic parts list is held in the equipment file supplied with the machine.</div>
+      </section>
+      <div class="section-rule"></div>
+
+      <!-- 4. PREPARATION -->
+      <section id="prep">
+        <div class="kicker"><span class="num">4</span> Preparation for Use</div>
+        <h2>Before you start</h2>
+        <h3>Liquid levels</h3>
+        <p><strong>Collection tanks 1, 2 &amp; 3</strong> have auto-fill solenoid valves. When a level reads low, the valve opens and refills the tank to its upper level — no manual filling is needed.</p>
+        <p><strong>Process tanks 1, 2 &amp; 3</strong> are filled by pump from their matching collection tanks, so they also need no manual filling. <strong>Process tank 4</strong> is the hot-air/vacuum drying tank and holds no liquid.</p>
+        <h3>Pneumatic air supply</h3>
+        <p>The system needs <strong>6 bar of dry, moisture-free air</strong> to drive every pneumatic solenoid valve and cylinder.</p>
+        <h3>Mains electrical supply</h3>
+        <p>Supply required is <strong>3-phase 440&nbsp;V AC, 50&nbsp;Hz with neutral</strong>. Total connected load is approximately <strong>120&nbsp;kW</strong>.</p>
+        <div class="note danger"><span class="t">Earthing is mandatory</span>Do not run the machine without proper earthing.</div>
+      </section>
+      <div class="section-rule"></div>
+
+      <!-- 5. SYSTEM OPERATION -->
+      <section id="operation">
+        <div class="kicker"><span class="num">5</span> System Operation</div>
+        <h2>The operator touch panel (MMI)</h2>
+        <p>On power-up, the MMI shows the main screen. It displays the current date and time, the pH status of CT1 and CT2, and the active mode of operation.</p>
+        <figure class="screen"><img src="assets/mmi-main.jpg" alt="MMI main screen"><figcaption><b>Main</b> Power-on home screen. The function keys along the bottom open every other screen.</figcaption></figure>
+        <p>From the main screen the bottom keys give you:</p>
+        <ul>
+          <li><strong>Auto</strong> — activate Auto mode and run the automatic cycle.</li>
+          <li><strong>Manual</strong> — operate each component of the system individually.</li>
+          <li><strong>Reset</strong> — return the machine to its home position.</li>
+          <li><strong>Data</strong> — password-protected data entry (timers, temperatures, distances, speeds).</li>
+          <li><strong>Temp. &amp; Pressure</strong> — monitor live temperatures and pressures from any screen.</li>
+          <li><strong>Status</strong> — monitor live machine status from any screen.</li>
+          <li><strong>System</strong> — password-protected MMI functions (users, date/time, brightness, PLC mode).</li>
+          <li><strong>Alarms</strong> — view active alarms and alarm history from any screen.</li>
+        </ul>
+
+        <h3>Status screens</h3>
+        <p>The Status key opens a live overview, with sub-screens reached by their own keys: <strong>Trolley</strong>, <strong>PT1/CT1 &amp; PT2/CT2</strong>, <strong>PT3/CT3 &amp; PT4</strong>, <strong>Doors &amp; Cylinder</strong>, and <strong>Others</strong> (general I/O).</p>
+        <div class="inline-2">
+          <figure class="screen"><img src="assets/status-trolley.jpg" alt="Trolley status screen"><figcaption><b>Status · Trolley</b> Live trolley position and sensors.</figcaption></figure>
+          <figure class="screen"><img src="assets/status-pt3-pt4.jpg" alt="PT3/PT4 status screen"><figcaption><b>Status · PT3/CT3 &amp; PT4</b> Rinse and drying tanks.</figcaption></figure>
+        </div>
+        <figure class="screen"><img src="assets/status-others.jpg" alt="Others status screen"><figcaption><b>Status · Others</b> General input and output states (red = active).</figcaption></figure>
+
+        <h3>Temperature &amp; pressure</h3>
+        <figure class="screen"><img src="assets/temp-pressure.jpg" alt="Temperature and pressure screen"><figcaption><b>Temp. &amp; Pressure</b> Live CT1–CT3 and PT4 temperatures, and PT4 vacuum pressure.</figcaption></figure>
+
+        <h3>System functions</h3>
+        <p>The System screen (password-protected) lets you manage users, log in / out, set the PLC run/stop mode, calibrate or clean the touch screen, switch the MMI online/offline, and set the date, time and brightness.</p>
+        <div class="inline-2">
+          <figure class="screen"><img src="assets/user-admin.jpg" alt="User administration screen"><figcaption><b>System · User Administration</b> Manage user levels and passwords.</figcaption></figure>
+          <figure class="screen"><img src="assets/datetime-settings.jpg" alt="Date and time settings"><figcaption><b>System · Date &amp; Time</b> Set the MMI clock and push it to the PLC.</figcaption></figure>
+        </div>
+        <figure class="screen"><img src="assets/brightness-settings.jpg" alt="Brightness settings"><figcaption><b>System · Brightness</b> Enter a value and press Set Brightness.</figcaption></figure>
+      </section>
+      <div class="section-rule"></div>
+
+      <!-- 6. SOFTWARE -->
+      <section id="software">
+        <div class="kicker"><span class="num">6</span> Software &amp; Operating Modes</div>
+        <h2>Control software</h2>
+        <p>The system is controlled by a <strong>Siemens S7-1500 (CPU 1512C-1PN)</strong> PLC, with a Siemens <strong>TP700 Comfort</strong> touch panel as the operator interface. There are four operating modes: <strong>Auto</strong>, <strong>Manual</strong>, <strong>Reset</strong> and <strong>Maintenance</strong>.</p>
+
+        <h3>6.1 — Auto mode</h3>
+        <p>Press <strong>Auto</strong> from the main screen. The machine will only run once the <em>System Ready</em> conditions are met (see Section 7); if they are not, the relevant messages appear on the Auto and Alarms screens. Clear them by resetting the machine or moving components to home manually. When you see <em>"System Ready – Press Start Switch"</em>, press the Start switch to begin the cycle.</p>
+        <figure class="screen"><img src="assets/auto-mode.jpg" alt="Auto mode screen"><figcaption><b>Auto Mode</b> Live trolley and per-tank process status, plus PT1–PT4 process timers.</figcaption></figure>
+        <p>The Counter key opens the Auto-mode counters:</p>
+        <figure class="screen"><img src="assets/auto-counter.jpg" alt="Auto mode counters screen"><figcaption><b>Auto · Counters</b> Cycle, filter-change and bath-drain counters with resets.</figcaption></figure>
+        <ul>
+          <li><strong>Non-resettable</strong> — total continuous auto-cycle count.</li>
+          <li><strong>Resettable</strong> — reset with a level-1 password.</li>
+          <li><strong>Filter-change counters</strong> (PT1–PT3) — reset individually, level-1 password.</li>
+          <li><strong>Drain counters</strong> (PT1–PT3) — reset individually, level-1 password.</li>
+        </ul>
+
+        <h3>6.2 — Manual mode</h3>
+        <p>Press <strong>Manual</strong> from the main screen to operate any component on its own. Manual mode has sub-screens for the trolley, the wet tanks, the rinse/drying tanks, and the doors and conveyor.</p>
+        <div class="inline-2">
+          <figure class="screen"><img src="assets/manual-mode.jpg" alt="Manual mode menu"><figcaption><b>Manual Mode</b> Sub-screen menu.</figcaption></figure>
+          <figure class="screen"><img src="assets/manual-doors-cylinder.jpg" alt="Manual doors and cylinder screen"><figcaption><b>Manual · Doors &amp; Cylinder</b> Doors, pusher, conveyor and stopper.</figcaption></figure>
+        </div>
+        <figure class="screen"><img src="assets/manual-pt1-pt2.jpg" alt="Manual PT1/PT2 screen"><figcaption><b>Manual · PT1/CT1 &amp; PT2/CT2</b> Spray, drain, fill, heater, dosing and ultrasonics for the two ultrasonic stages.</figcaption></figure>
+        <figure class="screen"><img src="assets/manual-pt3-pt4.jpg" alt="Manual PT3/PT4 screen"><figcaption><b>Manual · PT3/CT3 &amp; PT4</b> Rinse functions plus the drying-tank lid, blower, heater and vacuum valve.</figcaption></figure>
+
+        <h3>6.3 — Reset mode</h3>
+        <p>Press <strong>Reset</strong> from the main screen to bring the machine to its home position. While it runs you'll see <em>"Reset Procedure Running"</em>, and <em>"Reset Procedure Completed"</em> when it finishes. The reset sequence drains PT1–PT3 to their collection tanks, raises and opens the hot-air lid, closes the basket pusher, returns the trolley to home, opens both station doors, lowers the stopper cylinder and switches off the conveyor motor.</p>
+        <figure class="screen"><img src="assets/reset-mode.jpg" alt="Reset mode screen"><figcaption><b>Reset Mode</b> Progress messages appear here during the reset sequence.</figcaption></figure>
+
+        <h3>6.4 — Maintenance mode</h3>
+        <p>Maintenance mode performs trolley movements with the minimum safety interlocks. Open it from <em>Main → Data Entry</em> with a level-2 password. Use it to jog the trolley in any direction, raise/open the hot-air lid and close the basket pusher.</p>
+        <div class="inline-2">
+          <figure class="screen"><img src="assets/maintenance-trolley.jpg" alt="Maintenance trolley screen"><figcaption><b>Maintenance · Trolley</b> Jog the trolley with reduced interlocks.</figcaption></figure>
+          <figure class="screen"><img src="assets/data-homming.jpg" alt="Servo homing screen"><figcaption><b>Maintenance · Homing</b> Set servo home positions.</figcaption></figure>
+        </div>
+        <div class="note info"><span class="t">Servo homing sequence</span>Enter the adjustment value (position in µm) → set Encoder Adjustment to <strong>2</strong> → set RAM&nbsp;to&nbsp;ROM to <strong>1</strong>. Verify by comparing the adjustment value (µm) with the actual distance (mm).</div>
+
+        <h3>6.5 — Data entry</h3>
+        <p>All data entry is password-protected, and you must press <strong>ENTER&nbsp;(↵)</strong> to save a parameter or it is discarded. Open the Data Entry menu with the Data key.</p>
+        <figure class="screen"><img src="assets/data-entry-menu.jpg" alt="Data entry menu"><figcaption><b>Data Entry</b> Gateway to temperature, counter/dunking, distance/speed, time/power, time-channel and vacuum-pump settings.</figcaption></figure>
+        <div class="inline-2">
+          <figure class="screen"><img src="assets/data-temperature.jpg" alt="Temperature data entry"><figcaption><b>Data · Temperature</b> Set points and hysteresis for CT1–CT3 and PT4.</figcaption></figure>
+          <figure class="screen"><img src="assets/data-counter-dunking.jpg" alt="Counter and dunking data entry"><figcaption><b>Data · Counter &amp; Dunking</b> Filter-change, bath-drain, dosing and dunking values.</figcaption></figure>
+        </div>
+        <div class="note info"><span class="t">Temperature set points explained</span><strong>Set Point 1</strong> — minimum temperature needed before an auto cycle may start. <strong>Set Point 2</strong> — maximum temperature to which heaters stay on. <strong>Set Point 3</strong> — maximum allowed temperature; above it, auto and manual operation stop.</div>
+        <div class="inline-2">
+          <figure class="screen"><img src="assets/data-distance-speed.jpg" alt="Distance and speed data entry"><figcaption><b>Data · Distance &amp; Speed</b> Trolley travel distances (mm) and servo speeds (rpm).</figcaption></figure>
+          <figure class="screen"><img src="assets/data-times-power-12.jpg" alt="Times and power PT1 PT2"><figcaption><b>Data · Times &amp; Power (PT1/PT2)</b> Turbulence, ultrasonic, overflow, drain times and ultrasonic power.</figcaption></figure>
+        </div>
+        <div class="inline-2">
+          <figure class="screen"><img src="assets/data-times-34.jpg" alt="Times PT3 PT4"><figcaption><b>Data · Times (PT3/PT4)</b> Rinse, air-agitation, hot-air and vacuum times.</figcaption></figure>
+          <figure class="screen"><img src="assets/data-times-ct.jpg" alt="Times CT1 CT2 CT3"><figcaption><b>Data · Times (CT1–CT3)</b> Oil-skimmer and dosing times.</figcaption></figure>
+        </div>
+        <div class="inline-2">
+          <figure class="screen"><img src="assets/data-time-channels.jpg" alt="Time channels screen"><figcaption><b>Data · Time Channels</b> Schedule collection-tank heaters to hold temperature while idle.</figcaption></figure>
+          <figure class="screen"><img src="assets/data-vacuum-pump.jpg" alt="Vacuum pump data entry"><figcaption><b>Data · Vacuum Pump</b> On/off, warm-up, oil-change hours and oil-change acknowledge.</figcaption></figure>
+        </div>
+
+        <h3>6.6 — Opening data entry with a password</h3>
+        <p>You cannot change a parameter unless you are logged in at its required security level. Log in either from the System screen's <strong>Log In</strong> key, or simply touch any data-entry field — if you are not yet logged in, a password dialog appears.</p>
+        <figure class="screen"><img src="assets/data-password.jpg" alt="Password login dialog"><figcaption><b>Login</b> Enter the password and press OK. A wrong or lower-level password raises an alarm dialog; re-enter the correct one.</figcaption></figure>
+      </section>
+      <div class="section-rule"></div>
+
+      <!-- 7. PROCESS OVERVIEW -->
+      <section id="process">
+        <div class="kicker"><span class="num">7</span> Auto-Cycle Process Overview</div>
+        <h2>What happens during an automatic cycle</h2>
+
+        <h3>System-ready conditions</h3>
+        <p>Auto mode will only start once <em>all</em> of these are true:</p>
+        <ul>
+          <li>Loading-station and unloading-station doors are <strong>open</strong>.</li>
+          <li>Hot-air lid is <strong>up and open</strong>; stopper cylinder is <strong>down</strong>.</li>
+          <li>Trolley is at its <strong>home position</strong>; pusher cylinder is <strong>closed</strong>.</li>
+          <li>No basket remains on the unloading conveyor or station.</li>
+          <li>CT1 &amp; CT2 dosing tanks are <strong>filled</strong>; CT1–CT3 filled to high level.</li>
+          <li>CT1–CT3 temperatures are above Set Point&nbsp;1.</li>
+          <li>PT1 &amp; PT2 ultrasonic generators are <strong>healthy</strong>, and there are <strong>no active alarms</strong>.</li>
+        </ul>
+
+        <h3>On pressing Start — trolley sequence</h3>
+        <p>The trolley works back-to-front so that no stage is ever double-loaded:</p>
+        <ol class="flow">
+          <li>Unload the basket from <b>PT4</b> to the unloading station (if the station is clear and the hot-air lid is open).</li>
+          <li>Move the basket from <b>PT3 → PT4</b> (hot-air lid open).</li>
+          <li>Move the basket from <b>PT2 → PT3</b>.</li>
+          <li>Move the basket from <b>PT1 → PT2</b>.</li>
+          <li>Move the basket from the <b>loading station → PT1</b>.</li>
+        </ol>
+        <p>If no basket is waiting at the loading station, press Start to continue a "blank" cycle without a basket. If a tank's process is still running when the trolley arrives to unload it, the trolley waits at that position until the process finishes. During unloading from PT1 and PT2 the trolley performs an up-dunking action.</p>
+
+        <h3>Doors &amp; pusher cylinder</h3>
+        <p>The loading-station door can be toggled during the cycle (when no basket is on the LS and the trolley is away from it). It opens automatically to load PT1 and closes again once the basket is seated or Start is pressed. The unloading-station door opens automatically when the trolley must place a basket there; any previous basket is first pushed out to the conveyor by the coordinated action of the pusher cylinder, conveyor motor and stopper cylinder. <strong>Automation pauses whenever either door is open</strong> and resumes when it closes.</p>
+
+        <h3>Per-tank process steps</h3>
+        <div class="stages">
+          <div class="stage"><div class="s-num">PT1 / PT2</div><div class="s-name">Ultrasonic stages</div><p>Fill to high level → turbulence → top-up → ultrasonic → top-up → overflow (×2) → drain → complete.</p></div>
+          <div class="stage"><div class="s-num">PT3</div><div class="s-name">Rinse</div><p>Fill to high level → turbulence → top-up → overflow (×2) → drain → complete.</p></div>
+          <div class="stage"><div class="s-num">PT4 · Hot air</div><div class="s-name">Drying — stage 1</div><p>Lid closes &amp; lowers → blower &amp; heater on → hot-air timer starts once above Set Point 1 → blower &amp; heater off.</p></div>
+          <div class="stage"><div class="s-num">PT4 · Vacuum</div><div class="s-name">Drying — stage 2</div><p>Vacuum valve opens → vacuum timer starts once below the set pressure → valve closes → above 900&nbsp;mbar the lid raises &amp; opens → complete.</p></div>
+        </div>
+      </section>
+      <div class="section-rule"></div>
+
+      <!-- 8. TOWER LAMP -->
+      <section id="tower">
+        <div class="kicker"><span class="num">8</span> Tower Lamp Status</div>
+        <h2>Reading the tower lamp</h2>
+        <p>The tower lamp shows machine status at a glance with orange, green and red lamps.</p>
+        <div class="lamps">
+          <div class="lamp"><span class="led r blink"></span><span class="lt"><b>Red — blinking</b>A fault/alarm is present. Check the MMI for details (Section 9).</span></div>
+          <div class="lamp"><span class="led o blink"></span><span class="lt"><b>Orange — blinking</b>Auto mode waiting to load/unload a basket, or running in Manual mode.</span></div>
+          <div class="lamp"><span class="led g blink"></span><span class="lt"><b>Green — blinking</b>Machine is in Reset mode.</span></div>
+          <div class="lamp"><span class="led og blink"></span><span class="lt"><b>Orange + Green — blinking</b>Machine is in Maintenance mode.</span></div>
+          <div class="lamp"><span class="led g"></span><span class="lt"><b>Green — steady</b>Auto mode, system-ready. Press the Start switch to begin.</span></div>
+          <div class="lamp"><span class="led o"></span><span class="lt"><b>Orange — steady</b>Auto cycle running (process and automation active).</span></div>
+        </div>
+        <div class="note info"><span class="t">Idle</span>In the idle condition, all lamps are off.</div>
+      </section>
+      <div class="section-rule"></div>
+
+      <!-- 9. ALARMS -->
+      <section id="alarms">
+        <div class="kicker"><span class="num">9</span> Alarms &amp; Fault Finding</div>
+        <h2>Alarms</h2>
+        <p>When a fault occurs, the matching alarm appears on the Alarms screen, which opens automatically (or via the Alarms key from any screen). After rectifying the cause, press <strong>Fault&nbsp;Reset</strong> to clear an active alarm. The History key shows past alarms and can be cleared with the Clear key.</p>
+        <div class="inline-2">
+          <figure class="screen"><img src="assets/alarms.jpg" alt="Alarms screen"><figcaption><b>Alarms</b> Active alarms appear here automatically.</figcaption></figure>
+          <figure class="screen"><img src="assets/alarms-history.jpg" alt="Alarms history screen"><figcaption><b>Alarms · History</b> Past alarms; clear with the Clear key.</figcaption></figure>
+        </div>
+
+        <h3>Safety &amp; supply alarms</h3>
+        <table class="alarms">
+          <thead><tr><th>Alarm</th><th>Cause &amp; rectification</th></tr></thead>
+          <tbody>
+            <tr><td>Emergency Switch Pressed</td><td>The E-stop is pressed (no mode can run). Release the E-stop; if it persists, check the E-stop wiring.</td></tr>
+            <tr><td>Main Air Pressure Low</td><td>Air pressure is below the set value. Check the air inlet and, if the supply is fine, the pressure-switch wiring. Modes can be run with Fault Reset once pressure is restored.</td></tr>
+            <tr><td>Canopy Door(s) Not Closed</td><td>A canopy door is open during an auto cycle or reset. Close the door; if it persists, check the door switch/sensor wiring.</td></tr>
+            <tr><td>Fault in CU320-2PN <span style="color:var(--steel)">(auto-acknowledged)</span></td><td>The Siemens drive controller signals a fault — often from E-stop or a serious malfunction. Confirm the PROFINET link is connected, the E-stop is released, the controller MPCB is on and not overloaded, and no fault shows on the HMI or CU320 display.</td></tr>
+            <tr><td>MPCB of any Motor / Pump / Heater Tripped</td><td>An MPCB is off or tripped. Switch all relevant MPCBs on; if it persists, check the MPCB feedback wiring.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Trolley &amp; servo alarms</h3>
+        <table class="alarms">
+          <thead><tr><th>Alarm</th><th>Cause &amp; rectification</th></tr></thead>
+          <tbody>
+            <tr><td>Both Horizontal / Vertical End Sensors Sense</td><td>Both end sensors of a servo axis are active at once. Check the setting and wiring of that axis's end sensors.</td></tr>
+            <tr><td>Forward / Reverse / Upper / Lower Accident Limit Switch Pressed</td><td>An accident limit switch is pressed. With Fault Reset held, jog the trolley away in the opposite direction; if it persists, check that limit-switch wiring.</td></tr>
+            <tr><td>Set Sensor or Data for Trolley Position (LS / US / Up / Down)</td><td>Mismatch between the stored distance reference and the position sensor. Correct whichever is wrong (sensor and/or data); if it persists, check the sensor and servo wiring.</td></tr>
+            <tr><td>Fault in Vertical / Horizontal Servo Motor</td><td>A servo-drive fault. Read the fault code and consult the servo-drive manual to identify and resolve it.</td></tr>
+            <tr><td>Servo Negative / Positive Soft Limit Reached</td><td>An axis reached its soft end-limit. If the physical limit switch is reached, jog the axis back in Manual or Maintenance mode; otherwise check axis wiring and mounting.</td></tr>
+            <tr><td>Trolley Not at Any Centre or Offset</td><td>(Manual) Up/down attempted while the trolley is not at a centre or offset position. Move it to one first.</td></tr>
+            <tr><td>Trolley Is Neither Up Nor Down</td><td>(Manual) Forward/reverse attempted while the trolley is neither up nor down. Move it to up or down first.</td></tr>
+            <tr><td>Reset Not Possible — Trolley Not at a Safe Position</td><td>(Reset) Use Maintenance mode to move the trolley to a safe movement position, then reset.</td></tr>
+            <tr><td>Basket Present on Trolley Arm</td><td>A basket is sensed on the arm when moving down at an offset. Remove the basket; if none is present, check the arm basket-sensor wiring.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Tank, level &amp; temperature alarms</h3>
+        <table class="alarms">
+          <thead><tr><th>Alarm</th><th>Cause &amp; rectification</th></tr></thead>
+          <tbody>
+            <tr><td>High or Low Level Switch Faulty (CT1–CT3 / PT1–PT3)</td><td>The lower level switch is not sensing while the upper one is. Check both level switches and the liquid level in that tank; if it persists, check their wiring.</td></tr>
+            <tr><td>Liquid Level Low in CT1 / CT2 / CT3</td><td>Collection-tank level below the lower switch. Refill to the lower level switch; if it persists, check that switch's wiring.</td></tr>
+            <tr><td>Liquid Level Low in PT1 / PT2</td><td>Process-tank level below the upper switch. Refill to the upper level switch; if it persists, check its wiring.</td></tr>
+            <tr><td>Liquid Level Low in CT1 / CT2 Dosing Tank</td><td>Dosing-tank level below its switch. Refill the dosing tank; if it persists, check the level-switch wiring.</td></tr>
+            <tr><td>CT1 / CT2 / CT3 / PT4 High Temperature</td><td>Temperature exceeded Set Point 3. Verify the actual temperature and that Set Point 3 is set correctly; if it persists, check the heater, temperature sensor and wiring.</td></tr>
+            <tr><td>PT4 Thermostat Input Off — Temperature High</td><td>PT4 thermostat input is off. Check PT4 temperature and the blower heater, and the thermostat setting/wiring.</td></tr>
+            <tr><td>pH Low CT1 / CT2 <span style="color:var(--steel)">(message only)</span></td><td>Tank pH is low. Check the solution; check the pH-low input and pH-meter setting if needed.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Pump &amp; filter alarms</h3>
+        <table class="alarms">
+          <thead><tr><th>Alarm</th><th>Cause &amp; rectification</th></tr></thead>
+          <tbody>
+            <tr><td>PT1–PT3 Spray Pump Dry Run — Check Flow/Line/Level</td><td>Spray/fill has run but the tank isn't filling while its drain is off. Check the process-tank level switches and the pump line/flow.</td></tr>
+            <tr><td>PT1–PT3 Drain Pump Dry Run — Check Filter/Flow/Line/Level</td><td>Drain has run but the tank isn't emptying while its spray is off. Check the level switches and the pump line/flow.</td></tr>
+            <tr><td>PT1–PT3 Drain Pump Filter Chock-up</td><td>The filter-chock pressure switch is off when the pump starts. Set the pressure switch correctly; if already correct, change that pump's filter bag.</td></tr>
+            <tr><td>PT1–PT3 — Change Filter</td><td>(Auto) Filter-change counter exceeded. Press Fault Reset to clear for one cycle, or reset the counter on the Auto counters screen for a full reset — and change the filter.</td></tr>
+            <tr><td>PT1–PT3 — Drain Bath</td><td>(Auto) Bath-drain counter exceeded. Press Fault Reset for one cycle, or reset the counter for a full reset — and drain the bath.</td></tr>
+            <tr><td>Ultrasonic Healthy Signal Faulty PT1 / PT2</td><td>The ultrasonic healthy signal is off. Confirm the generators are on; if so, check the generator, its wiring and the healthy signal.</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Door, lid, conveyor &amp; basket alarms</h3>
+        <table class="alarms">
+          <thead><tr><th>Alarm</th><th>Cause &amp; rectification</th></tr></thead>
+          <tbody>
+            <tr><td>Both Reed Switches Sense (any cylinder)</td><td>Both end reed switches of a cylinder are active at once. Check the setting and wiring of that cylinder's reed switches.</td></tr>
+            <tr><td>Door / Lid / Pusher / Stopper Not Opening / Closing / Moving</td><td>The cylinder did not start or finish its move within the set time. Check the cylinder, piping, reed switches and main air; if it persists, check the reed-switch wiring.</td></tr>
+            <tr><td>Conveyor Motor Not Rotating — Basket Not Shifted / Missing</td><td>Conveyor move not completed in time. Check the conveyor, motor and wiring, the unloading/conveyor sensors, and the basket's presence and movement.</td></tr>
+            <tr><td>Hot Air Lid Not Open / Up / Down</td><td>The lid is not in the required position for the move. Move the lid manually (or reset); if it persists, check the lid reed switches/sensors and cylinder.</td></tr>
+            <tr><td>Basket Present in PT1 / PT2 / PT3 / PT4</td><td>A basket is sensed in a tank as the trolley moves down onto it. Remove the basket; if none is present, check that tank's basket-sensor wiring.</td></tr>
+            <tr><td>Remove Basket from Loading / Unloading Station</td><td>A basket (or safety-sensor interruption) is present where the trolley needs to move. Remove it; if it persists, check the station's basket and safety-sensor wiring.</td></tr>
+            <tr><td>Remove Basket from Unloading Conveyor</td><td>A basket is on the conveyor while the pusher is opening. Move the basket clear of the conveyor.</td></tr>
+            <tr><td>Loading / Unloading Station Safety Cut</td><td>The station safety sensor is interrupted while a door moves. Remove any obstruction; if none, check the safety-sensor setting and wiring.</td></tr>
+            <tr><td>Place Basket on LS Properly</td><td>Mismatch between the LS basket sensor and safety sensor within the set time. Re-seat the basket; check and set the LS sensors if needed.</td></tr>
+            <tr><td>Trolley Towards PT4 / Unloading Station</td><td>A lid or pusher operation was attempted while the trolley is over that area. Move the trolley clear first (use Maintenance mode if needed).</td></tr>
+            <tr><td>Change Vacuum Pump Oil</td><td>Vacuum-pump running hours exceeded the oil-change setting. Change the oil, then acknowledge the oil change on the vacuum-pump data screen.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <div class="section-rule"></div>
+
+      <!-- 10. MAINTENANCE -->
+      <section id="service">
+        <div class="kicker"><span class="num">10</span> Maintenance, Service &amp; Warranty</div>
+        <h2>Maintenance &amp; service</h2>
+        <h3>Routine maintenance</h3>
+        <p>Keep the ultrasonic cleaner clean and dry at all times. Approximately every six months, have the cleaner checked and blow away dust with dry compressed air. Make sure the generator cooling is never obstructed — the cooling slots must stay clear so air can circulate freely and warm air cannot build up.</p>
+        <div class="note warn"><span class="t">Before any maintenance</span>Disconnect the mains supply first. Keep chemical liquids away from the control elements. Avoid scratching the radiating surfaces — scratches increase erosion from cavitation.</div>
+
+        <h3>Service</h3>
+        <p>If the unit stops working correctly, check the plug and operating elements but <strong>do not open the housing</strong>. Repairs may only be carried out by suitably trained staff — improper work can be seriously dangerous to people and to the equipment.</p>
+
+        <h3>Warranty</h3>
+        <p>A one-year warranty applies from the date of purchase, provided the equipment is operated in accordance with these operating instructions.</p>
+
+        <div class="note danger"><span class="t">Electrical safety warning</span>To avoid shock hazard, before troubleshooting always disconnect the supply cord from the receptacle and disconnect the power cable to the control panel. Dangerous potentials can remain after switch-off because of charge held in capacitors — always discharge capacitors to ground before troubleshooting or servicing.</div>
+      </section>
+      <div class="section-rule"></div>
+
+      <!-- APPENDIX -->
+      <section id="appendix">
+        <div class="kicker"><span class="num">A</span> Appendix — OEM Datasheets &amp; Reference</div>
+        <h2>Component datasheets &amp; reference documents</h2>
+        <p>The documents below are the original equipment manufacturer (OEM) datasheets and reference material for the bought-out components used in this system, together with the control I/O list. They are provided as separate PDF files in the <code style="font-family:'Spline Sans Mono',monospace;font-size:13px;background:var(--line-soft);padding:1px 6px;border-radius:5px">appendix/</code> folder. Click any item to open it.</p>
+        <div class="appx-grid">
+          <a class="appx-card" href="appendix/A_control-io-list.pdf"><span class="ax">A</span><div><div class="axt">Control I/O List — Kleentek 4ch</div><div class="axd">Complete digital/analog input &amp; output schedule for the Siemens PLC.</div></div><span class="axp">47 pp · PDF</span></a>
+          <a class="appx-card" href="appendix/B_appliance-specifications.pdf"><span class="ax">B</span><div><div class="axt">Appliance Specification Summary</div><div class="axd">Pump, motor, ultrasonic, gearbox and drive ratings overview.</div></div><span class="axp">1 p · PDF</span></a>
+          <a class="appx-card" href="appendix/C_endress-hauser-ftl31-level-switch.pdf"><span class="ax">C</span><div><div class="axt">Endress+Hauser Liquiphant FTL31</div><div class="axd">Vibronic point level switch — technical information &amp; wiring.</div></div><span class="axp">32 pp · PDF</span></a>
+          <a class="appx-card" href="appendix/D_gopani-filtration.pdf"><span class="ax">D</span><div><div class="axt">Gopani (GPS) Filtration</div><div class="axd">Spun PP filter cartridges and non-woven filter bags.</div></div><span class="axp">4 pp · PDF</span></a>
+          <a class="appx-card" href="appendix/E_festo-pneumatics.pdf"><span class="ax">E</span><div><div class="axt">Festo Pneumatic Components</div><div class="axd">Valve manifold, cylinders, fittings and reed-switch specifications.</div></div><span class="axp">18 pp · PDF</span></a>
+          <a class="appx-card" href="appendix/F_leybold-sogevac-vacuum-pump.pdf"><span class="ax">F</span><div><div class="axt">Leybold SOGEVAC Vacuum Pump</div><div class="axd">SOGEVAC rotary-vane pump range catalog and ordering data.</div></div><span class="axp">116 pp · PDF</span></a>
+          <a class="appx-card" href="appendix/G_telsonic-eco-ultrasonic-generator.pdf"><span class="ax">G</span><div><div class="axt">Telsonic ECO Ultrasonic Generator</div><div class="axd">ECO20/25/30/40xx generator operating instructions.</div></div><span class="axp">65 pp · PDF</span></a>
+          <a class="appx-card" href="appendix/H_maintenance-and-handling.pdf"><span class="ax">H</span><div><div class="axt">Preventive Maintenance &amp; Handling</div><div class="axd">Greasing schedule, linear-guide care and basket component orientation.</div></div><span class="axp">35 pp · PDF</span></a>
+        </div>
+        <div class="note info"><span class="t">Keep files together</span>The datasheet links work as long as the <code style="font-family:'Spline Sans Mono',monospace;font-size:13px">appendix/</code> folder stays alongside this manual. They are the manufacturers' original documents, reproduced for reference.</div>
+      </section>
+
+    </div><!-- /wrap -->
+
+    <footer>
+      <div class="wrap">
+        <div>
+          <div class="mark">KLEENTEK <span style="color:var(--amber)">AUSTRALIA</span></div>
+          <p class="addr" style="margin-top:12px"><b>Kleentek</b> · Advanced Industrial Cleaning Systems<br>
+          47 Foley Road, Hemmant, QLD 4174, Australia<br>
+          <a href="https://kleentek.com.au">kleentek.com.au</a></p>
+          <p class="small">Four-Chamber Aqueous Ultrasonic Cleaning System · Operating &amp; Service Manual.<br>
+          Equipment manufactured by Roop Telsonic Ultrasonix Ltd. Specifications subject to change without notice.</p>
+        </div>
+        <div class="addr">
+          <b>Quick links</b><br>
+          <a href="#prep">Preparation for use</a> · <a href="#operation">Touch panel</a><br>
+          <a href="#process">Process overview</a> · <a href="#alarms">Alarms</a><br>
+          <a href="#service">Maintenance &amp; warranty</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+// Scroll-spy for sidebar
+const links=[...document.querySelectorAll('.nav li a')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const obs=new IntersectionObserver((es)=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const a=map.get(e.target.id); if(a)a.classList.add('active');
+    }
+  });
+},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+// close mobile nav on click
+document.querySelectorAll('#mnav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mnav').classList.remove('open')));
+// lightbox
+function lightbox(src){
+  document.getElementById('lbimg').src=src;
+  document.getElementById('lb').classList.add('open');
+}
+function closeLb(){document.getElementById('lb').classList.remove('open');document.getElementById('lbimg').src='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+</script>
+</body>
+</html>
